@@ -1,0 +1,15 @@
+# Rust build artifacts
+/target/
+
+# App runtime data (created next to the binary)
+/data/
+*.duckdb
+*.duckdb.wal
+*.db
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

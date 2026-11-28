@@ -1,0 +1,11 @@
+order_id,date,region,category,amount,quantity
+1,2026-01-01,North,Electronics,250.00,2
+2,2026-01-02,South,Clothing,45.50,1
+3,2026-01-03,East,Electronics,1200.00,3
+4,2026-01-04,West,Furniture,450.00,1
+5,2026-01-05,North,Clothing,89.99,2
+6,2026-01-06,South,Electronics,300.00,1
+7,2026-01-07,East,Furniture,650.00,2
+8,2026-01-08,West,Clothing,120.00,4
+9,2026-01-09,North,Furniture,850.00,1
+10,2026-01-10,South,Electronics,540.00,2
