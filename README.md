@@ -1,50 +1,109 @@
 # BiTool — Offline Desktop Analytics Studio
 
-BiTool is a free, fully offline desktop business-intelligence app built in Rust.
-It combines **Metabase-style** quick data exploration and SQL with **Tableau-style**
-interactive visual authoring and drag-drop dashboards — all running locally with no
-internet, no Docker, no server.
+<p align="center">
+  <strong>Metabase + Tableau, offline, in a single binary.</strong><br>
+  <em>Free, open-source, runs entirely on your machine. No server. No Docker. No internet.</em>
+</p>
 
-![BiTool screenshot](docs/screenshot.png)
+<p align="center">
+  <a href="https://github.com/GauravRoy092/Rust-Bitool-Way/releases/tag/v0.1.0">
+    <img src="https://img.shields.io/github/v/release/GauravRoy092/Rust-Bitool-Way?label=latest&color=blue" alt="Latest Release">
+  </a>
+  <a href="https://github.com/GauravRoy092/Rust-Bitool-Way/releases">
+    <img src="https://img.shields.io/github/downloads/GauravRoy092/Rust-Bitool-Way/total?color=green" alt="Downloads">
+  </a>
+  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey" alt="Platforms">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
+  <img src="https://img.shields.io/badge/offline-100%25-brightgreen" alt="Offline">
+</p>
+
+---
+
+## What is BiTool?
+
+BiTool is a **desktop business-intelligence application** built in Rust. It gives you the
+power of Metabase's question-building and Tableau's visual authoring — but fully offline,
+with no server, no Docker, and no cloud account.
+
+Drop a CSV or Excel file, drag fields onto shelves, watch charts build themselves, arrange
+dashboards with drag-and-drop, run SQL — all on your own machine, in under a second.
+
+## Download
+
+**[⬇ Download BiTool v0.1.0](https://github.com/GauravRoy092/Rust-Bitool-Way/releases/tag/v0.1.0)**
+
+| Platform | Download | Size |
+|---|---|---|
+| Linux | [BiTool-Linux.zip](https://github.com/GauravRoy092/Rust-Bitool-Way/releases/download/v0.1.0/BiTool-Linux.zip) | ~30 MB |
+| Windows | Coming soon | — |
+| macOS | Coming soon | — |
+
+**Linux quick start:**
+```bash
+unzip BiTool-Linux.zip
+chmod +x BiTool/bitool
+./BiTool/bitool
+```
+
+No installation. No account. No internet. Just run it.
 
 ## Features
 
-- **Import local data** — CSV, TSV, XLSX, XLS, Parquet, JSON, NDJSON
-- **Worksheet builder** — drag fields onto shelves (Columns, Rows, Pages, Filters),
-  choose mark types (bar, line, area, scatter, pie, table, KPI), configure marks
-  (color, size, label, detail, tooltip), live preview with generated SQL
-- **Show Me** — Tableau-style automatic mark-type suggestions from your shelves
-- **Analytics** — trend lines (linear, log, exp, power, polynomial), reference
-  lines (average, median, min, max, quantile, stddev, constant), conditional colors
-- **Dashboards** — Floating (free-form grid) and Tiled (nested flex) layouts,
-  drag/resize/reorder/duplicate widgets, multi-select, undo-friendly
-- **SQL Lab** — read-only SQL against local data with validation
-- **Visual settings** — per-widget format, axes, labels, legend, tooltips, colors
-- **Transforms** — sort, top-N, row filters, field renames
-- **Offline-first** — all data in `data/` next to the executable; move the whole
-  folder and nothing breaks
+### Data import
+- CSV, TSV, TXT, JSON, NDJSON, Parquet, XLSX, XLS
+- Automatic type inference (numbers, dates, booleans)
+- Local file storage — your data never leaves your machine
 
-## Build & run
+### Worksheet builder (Metabase-style questions)
+- Drag fields onto **Columns (X)**, **Rows (Y)**, **Pages**, and **Filters** shelves
+- Dimension/measure toggle, discrete/continuous toggle, aggregation select
+- **Show Me** — Tableau-style automatic mark-type suggestions
+- Marks card: color, size, label, detail, tooltip channels
+- Live preview chart + generated SQL panel
+- Save and reuse worksheets across dashboards
+
+### Dashboard (Tableau-style authoring)
+- **Floating mode** — free-form grid with drag, resize, reorder, duplicate
+- **Tiled mode** — nested flex layout (horizontal/vertical containers)
+- Drag worksheets from the sidebar onto the dashboard
+- Multi-select for bulk operations
+- Visual settings panel (format, axes, labels, legend, colors, analytics)
+- Auto-save with debounced persistence
+
+### Analytics
+- Trend lines: linear, logarithmic, exponential, power, polynomial (with R²)
+- Reference lines: average, median, min, max, quantile, stddev, constant
+- Conditional row coloring
+- Transform: sort, top-N, row filters, field renames
+
+### SQL Lab
+- Read-only SQL editor (validated — no writes, no multi-statement)
+- Dataset query chips for quick exploration
+- Row limit slider + number input
+- Execution time display
+
+### Charts
+Bar · Line · Area · Combo · Scatter · Pie · Table · KPI
+
+## Screenshots
+
+> _Coming soon — the app in action_
+
+## Build from source
 
 ### Prerequisites
-
-- Rust (stable) — https://rustup.rs
-- On Linux: `sudo dnf install webkit2gtk4.1-devel libsoup3-devel gtk3-devel` (Fedora)
+- Rust stable (`curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`)
+- Linux: `sudo dnf install webkit2gtk4.1-devel libsoup3-devel gtk3-devel` (Fedora)
   or `sudo apt install libwebkit2gtk-4.1-dev libsoup-3.0-dev libgtk-3-dev` (Debian/Ubuntu)
 
 ### Build
 
 ```bash
+git clone https://github.com/GauravRoy092/Rust-Bitool-Way.git
+cd Rust-Bitool-Way
 cargo build --release --bin bitool
-```
-
-### Run
-
-```bash
 ./target/release/bitool
 ```
-
-Data is stored in `./data/` next to the binary. Copy the whole folder to move the app.
 
 ### Tests
 
@@ -65,7 +124,7 @@ src/
   db.rs            — SQLite metadata store
   analytics.rs     — trend fitting, reference lines, conditional colors
   spec.rs          — worksheet → SQL compiler
-  show_me.rs       — automatic mark-type resolution
+  show_me.rs       — automatic mark-type resolution (Tableau-style)
   charts.rs        — chart rendering (bar, line, area, scatter, pie, kpi, table)
   ingest.rs        — XLSX/XLS/CSV import (calamine)
 ```
@@ -81,6 +140,19 @@ src/
 | Async runtime | tokio 1.38 |
 | Serialization | serde 1.0 + serde_json |
 
+## Architecture
+
+- **Single binary** — no server, no Docker, no Node.js, no Python
+- **Local-first** — all data in `data/` next to the executable
+- **Portable** — copy the whole folder, it still works
+- **Offline** — zero network calls at runtime
+
 ## License
 
-MIT — see LICENSE.
+MIT — see [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <strong>Built with Rust 🦀 — fast, offline, yours.</strong>
+</p>
