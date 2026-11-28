@@ -2,7 +2,7 @@
 name = "bitool"
 version = "0.1.0"
 edition = "2021"
-description = "Offline-first BI desktop app (Metabase + Tableau hybrid) in Rust"
+description = "Offline-first desktop BI app in Rust (egui + DuckDB + SQLite)"
 license = "MIT"
 [dependencies]
 # Native desktop GUI (pure Rust, no browser/Node required)

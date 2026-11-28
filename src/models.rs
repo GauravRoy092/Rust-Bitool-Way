@@ -963,7 +963,7 @@ impl Dashboard {
 }
 
 // ---------------------------------------------------------------------------
-// V3 — Tableau-style Worksheets, shelves, marks and dashboard layout
+// V3 — Worksheets, shelves, marks and dashboard layout
 // ---------------------------------------------------------------------------
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -1115,7 +1115,7 @@ impl MarkType {
         MarkType::Pie,
     ];
 
-    /// Map a Tableau mark type to the renderer's chart type.
+    /// Map a mark type to the renderer's chart type.
     pub fn chart_type(&self) -> ChartType {
         match self {
             MarkType::Bar => ChartType::Bar,
@@ -1204,7 +1204,7 @@ impl From<&FilterSpec> for Filter {
     }
 }
 
-/// The Tableau "shelves" — the user-facing input to a worksheet.
+/// The "shelves" — the user-facing input to a worksheet.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Shelves {
     #[serde(default)]

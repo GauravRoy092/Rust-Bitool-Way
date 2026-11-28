@@ -1,7 +1,7 @@
 # BiTool — Offline Desktop Analytics Studio
 
 <p align="center">
-  <strong>Metabase + Tableau, offline, in a single binary.</strong><br>
+  <strong>Offline Desktop Analytics Studio, in a single binary.</strong><br>
   <em>Free, open-source, runs entirely on your machine. No server. No Docker. No internet.</em>
 </p>
 
@@ -21,9 +21,9 @@
 
 ## What is BiTool?
 
-BiTool is a **desktop business-intelligence application** built in Rust. It gives you the
-power of Metabase's question-building and Tableau's visual authoring — but fully offline,
-with no server, no Docker, and no cloud account.
+BiTool is a **desktop business-intelligence application** built in Rust. It gives you
+powerful question-building and visual authoring — fully offline, with no server, no
+Docker, and no cloud account.
 
 Drop a CSV or Excel file, drag fields onto shelves, watch charts build themselves, arrange
 dashboards with drag-and-drop, run SQL — all on your own machine, in under a second.
@@ -54,15 +54,15 @@ No installation. No account. No internet. Just run it.
 - Automatic type inference (numbers, dates, booleans)
 - Local file storage — your data never leaves your machine
 
-### Worksheet builder (Metabase-style questions)
+### Worksheet builder (visual question building)
 - Drag fields onto **Columns (X)**, **Rows (Y)**, **Pages**, and **Filters** shelves
 - Dimension/measure toggle, discrete/continuous toggle, aggregation select
-- **Show Me** — Tableau-style automatic mark-type suggestions
+- **Show Me** — automatic mark-type suggestions based on your data
 - Marks card: color, size, label, detail, tooltip channels
 - Live preview chart + generated SQL panel
 - Save and reuse worksheets across dashboards
 
-### Dashboard (Tableau-style authoring)
+### Dashboard (interactive authoring)
 - **Floating mode** — free-form grid with drag, resize, reorder, duplicate
 - **Tiled mode** — nested flex layout (horizontal/vertical containers)
 - Drag worksheets from the sidebar onto the dashboard
@@ -124,7 +124,7 @@ src/
   db.rs            — SQLite metadata store
   analytics.rs     — trend fitting, reference lines, conditional colors
   spec.rs          — worksheet → SQL compiler
-  show_me.rs       — automatic mark-type resolution (Tableau-style)
+  show_me.rs       — automatic mark-type resolution
   charts.rs        — chart rendering (bar, line, area, scatter, pie, kpi, table)
   ingest.rs        — XLSX/XLS/CSV import (calamine)
 ```

@@ -655,7 +655,7 @@ impl BiToolApp {
 
     /// Add a worksheet from a completed sidebar drag-drop.
     /// Uses a placement decided at drop time so the instance lands in the
-    /// correct slot (Metabase-style: drop where you see the preview).
+    /// correct slot (drop where you see the preview).
     fn add_worksheet_from_drop(&mut self, sheet_id: &str, placement: DropPlacement) {
         match placement {
             DropPlacement::TiledInsert(pos) => {
@@ -2228,7 +2228,7 @@ impl BiToolApp {
                                         ui.with_layout(
                                             egui::Layout::right_to_left(egui::Align::Center),
                                             |ui| {
-                                                // Subtle icon-only buttons (Metabase pattern):
+                                                // Subtle icon-only buttons (hover to see labels):
                                                 // no colored fills, just icons with hover tooltips.
                                                 if ui.small_button("✕").on_hover_text("Delete this visual from the dashboard").clicked() {
                                                     actions.push(CanvasAction::Delete(widget.id.clone()));
@@ -2575,7 +2575,7 @@ impl BiToolApp {
                                 .sense(egui::Sense::click_and_drag()),
                         );
                         pill_response.dnd_set_drag_payload(PillPayload(field.clone()));
-                        // Dragging is the Tableau-style interaction, but a
+                        // Dragging is the primary interaction, but a
                         // click is deliberately supported too: it removes a
                         // common failure point on touchpads and makes a first
                         // visual possible without learning drag-and-drop.

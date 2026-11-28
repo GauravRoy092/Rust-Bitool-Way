@@ -1,4 +1,4 @@
-//! Tableau "Show Me" logic: which mark types make sense for the current pills.
+//! "Show Me" logic: which mark types make sense for the current pills.
 
 use crate::models::{FieldRole, MarkType, MarksShelf, Shelves};
 

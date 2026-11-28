@@ -1,4 +1,4 @@
-//! Worksheet compiler: Tableau-style shelves → DuckDB SQL + visual encoding.
+//! Worksheet compiler: shelves → DuckDB SQL + visual encoding.
 
 use anyhow::{anyhow, bail, Result};
 
